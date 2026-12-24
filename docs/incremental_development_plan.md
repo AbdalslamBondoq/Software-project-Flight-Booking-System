@@ -7,7 +7,7 @@ Each capability has two planned versions. The `-design` version defines the expe
 | Version | Type | Capability / Scope | Deliverable / Evidence | Requirements / Design Links |
 |---|---|---|---|---|
 | v0.1.0-design | Design | User accounts, authentication, and administrator account creation | Updated use case descriptions and class diagram | FR-01, FR-02, FR-03, NFR-01, NFR-04; [Use case descriptions](../uml/use_case_description.md), [Class diagram](../uml/class_diagram.md) |
-| v0.1.0 | Working | User accounts, authentication, and administrator account creation | Functional code, AI-run tests, demo | `src/auth`; `tests/` (planned) |
+| v0.1.0 | Working | User accounts, authentication, and administrator account creation | Functional code, AI-run tests, demo | `src/auth`, `src/web`, `src/setup_manager.py`; `tests/unit/test_security.py`, `tests/component/test_auth_service.py`, `tests/integration/test_auth_api.py` |
 | v0.2.0-design | Design | Administration of flights, airports, and aircraft | Updated ERD and administration use cases | FR-15, FR-16, NFR-04; [ERD](../uml/erd.md), [Use case descriptions](../uml/use_case_description.md) |
 | v0.2.0 | Working | Administration of flights, airports, and aircraft | Functional code, AI-run tests, demo | `src/flights`; `tests/` (planned) |
 | v0.3.0-design | Design | Flight search, filtering, and sorting | Updated search use cases and search specification | FR-04, FR-05, NFR-02; [Use case diagram](../uml/use_case_diagram.md), [Use case descriptions](../uml/use_case_description.md) |
