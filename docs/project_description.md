@@ -48,7 +48,7 @@ Customers use the system to:
 Airline administrators use accounts provided by the System Manager to:
 
 - Log in to the administrative area.
-- Add, edit, and delete flights.
+- Add, edit, and delete flights, or import flight schedules from the simulated airline system.
 - Manage airport information.
 - Manage aircraft information.
 
@@ -85,13 +85,14 @@ The system is responsible for:
 - Booking confirmation, e-ticket generation, and simulated notifications.
 - Viewing and cancelling bookings and calculating refunds.
 - Management of flights, airports, and aircraft by authorized airline administrators.
+- Import of flight schedules from a simulated external airline system.
 - Role-based access control.
 
 ### 5.2 Out of Scope
 
 - Real payment processing and integration with payment gateways.
 - Delivery of notifications through external email or messaging services.
-- Integration with external airline systems.
+- Connection to real airline systems. The Airline Flight Data System is simulated.
 
 
 

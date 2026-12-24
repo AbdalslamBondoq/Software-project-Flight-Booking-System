@@ -10,6 +10,8 @@ The system has three main actors:
 - **Airline Administrator:** Manages flight, airport, and aircraft information.
 - **System Manager:** Creates and configures administrator accounts in advance.
 
+It also has one external supporting actor, the **Airline Flight Data System** (simulated), which provides flight schedules for UC-15.
+
 Payment processing and booking notifications are simulated internal system functions. They are not external services and do not require integration with third-party systems.
 
 ## 2. Use Case Diagram
@@ -24,6 +26,8 @@ flowchart LR
         Admin(["Airline Administrator"])
         Manager(["System Manager"])
     end
+
+    Airline(["«External System»<br/>Airline Flight Data System<br/>(simulated)"])
 
     %% SYSTEM BOUNDARY
     subgraph System["Flight Booking System"]
@@ -75,6 +79,9 @@ flowchart LR
     Admin --- UC16
     Admin --- UC17
 
+    %% EXTERNAL SYSTEM ASSOCIATION
+    UC15 --- Airline
+
     %% SYSTEM MANAGER ASSOCIATIONS
     Manager --- UC02
     Manager --- UC18
@@ -93,7 +100,9 @@ flowchart LR
     classDef actor fill:#08427b,stroke:#052e56,color:#fff
     classDef usecase fill:#438dd5,stroke:#2e6295,color:#fff
 
+    classDef external fill:#999999,stroke:#6b6b6b,color:#fff
     class Customer,Admin,Manager actor
+    class Airline external
     class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC19,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18 usecase
 ```
 
@@ -125,7 +134,7 @@ flowchart LR
 | UC-12 View My Bookings | Displays the customer's existing bookings. |
 | UC-13 Cancel Booking | Allows customers to cancel their bookings according to the cancellation policy. |
 | UC-14 Calculate Refund | Calculates the applicable refund according to the cancellation policy. |
-| UC-15 Manage Flights | Allows administrators to add, edit, and delete flights. |
+| UC-15 Manage Flights | Allows administrators to add, edit, and delete flights, and import schedules from the simulated airline system. |
 | UC-16 Manage Airports | Allows administrators to manage airport information. |
 | UC-17 Manage Aircraft | Allows administrators to manage aircraft information. |
 

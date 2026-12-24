@@ -13,6 +13,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Customer | Registers, logs in, searches for flights, selects seats, creates bookings, completes simulated payments, and manages reservations. |
 | Airline Administrator | Manages flights, airports, and aircraft information. |
 | System Manager | Creates and configures administrator accounts in advance. |
+| Airline Flight Data System | External system (simulated) that provides flight schedules and prices for UC-15. |
 
 ## 3. Use Case Descriptions
 
@@ -221,11 +222,12 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Use Case ID | UC-15 |
 | Use Case Name | Manage Flights |
 | Primary Actor | Airline Administrator |
-| Description | Allows authorized administrators to add, edit, and delete flight information. |
+| Supporting Actor | Airline Flight Data System (external, simulated) |
+| Description | Allows authorized administrators to add, edit, and delete flight information, and to import flight schedules from the airline system. |
 | Preconditions | The administrator is logged in and authorized. |
 | Trigger | The administrator opens flight management. |
 | Main Flow | 1. The administrator opens the flight management page. 2. The system displays existing flights. 3. The administrator selects an operation. 4. The administrator enters or updates flight information. 5. The system validates the information. 6. The system saves the changes. When a new flight is added, the system also creates its seats based on the aircraft capacity. |
-| Alternative Flow | If the information is invalid, the system displays validation errors. Unauthorized users are denied access. |
+| Alternative Flow | Import: the administrator selects import, the system requests schedules from the Airline Flight Data System, validates each flight, and saves the valid ones with their seats. Rejected flights are listed with the reason. If the airline system does not respond, no flight is changed and an error is displayed. If the information is invalid, the system displays validation errors. Unauthorized users are denied access. |
 | Postconditions | Flight information is updated successfully. |
 
 ### UC-16: Manage Airports
