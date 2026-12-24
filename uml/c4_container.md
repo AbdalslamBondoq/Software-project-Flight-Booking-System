@@ -3,7 +3,8 @@
 ## Flight Booking System (Group 17)
 
 This diagram shows the main containers inside the
-Flight Booking System and how they communicate.
+Flight Booking System, how they communicate, and the
+external system that the Backend API uses.
 
 ```mermaid
 flowchart TB
@@ -22,6 +23,8 @@ flowchart TB
 
     end
 
+    airline["«External System»<br/><b>Airline Flight Data System</b><br/><br/>Flight schedules and prices<br/>from the airline companies.<br/>Simulated in this project."]
+
     customer -->|"HTTPS"| web
     admin -->|"HTTPS"| web
     manager -->|"Creates administrator accounts<br/>[HTTPS]"| web
@@ -29,6 +32,7 @@ flowchart TB
     web -->|"HTTPS / JSON"| api
 
     api -->|"SQL / Database transactions"| db
+    api -->|"Requests flight schedules<br/>[JSON, simulated]"| airline
 
     classDef person fill:#08427b,stroke:#052e56,color:#fff
     classDef container fill:#438dd5,stroke:#2e6295,color:#fff
@@ -36,7 +40,9 @@ flowchart TB
 
     class customer,admin,manager person
     class web,api container
+    classDef external fill:#999999,stroke:#6b6b6b,color:#fff
     class db database
+    class airline external
 
     style boundary fill:#ffffff,stroke:#444444,stroke-dasharray:6 4,color:#08427b
 ```
