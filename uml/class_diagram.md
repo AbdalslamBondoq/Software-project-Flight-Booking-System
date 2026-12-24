@@ -20,6 +20,7 @@ classDiagram
         +string name
         +string email
         +string passwordHash
+        +boolean isActive
         +login()
         +logout()
     }
