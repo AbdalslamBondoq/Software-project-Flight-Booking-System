@@ -41,7 +41,7 @@ This document describes how the system is tested and records the test results fo
 
 | Version | Tests run | Passed | Failed | Notes |
 |---|---|---|---|---|
-| v0.1.0 | - | - | - | Not yet implemented |
+| v0.1.0 | 22 | 22 | 0 | 4 unit, 4 component, 14 integration. The pages were also checked in Chrome at 1920 px and 360 px. |
 | v0.2.0 | - | - | - | Not yet implemented |
 | v0.3.0 | - | - | - | Not yet implemented |
 | v0.4.0 | - | - | - | Not yet implemented |
