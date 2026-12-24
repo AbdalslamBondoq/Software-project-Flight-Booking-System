@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Booking System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <strong class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>
+        Flight Booking
+      </strong>
+      <nav id="guest-nav" hidden>
+        <button id="show-login" class="secondary">Log in</button>
+        <button id="show-register">Sign up</button>
+      </nav>
+      <div id="account" hidden>
+        <span><b id="who"></b><small id="role"></small></span>
+        <button id="logout" class="secondary">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" role="status"></p>
+
+    <form id="login" class="card" hidden>
+      <h1>Welcome back</h1>
+      <p class="hint">Log in to book and manage your flights.</p>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Log in</button>
+    </form>
+
+    <form id="register" class="card" hidden>
+      <h1>Create your account</h1>
+      <p class="hint">Sign up as a customer to book flights.</p>
+      <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password (at least 8 characters)
+        <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+      <button>Sign up</button>
+    </form>
+
+    <section id="customer" hidden>
+      <h1>Your account</h1>
+      <p class="hint">You are logged in as a customer. Flight search is added in v0.3.0.</p>
+    </section>
+
+    <section id="admin" hidden>
+      <h1>Flight administration</h1>
+      <p class="hint">You are logged in as an airline administrator. Flight management is added in v0.2.0.</p>
+    </section>
+
+    <section id="manager" hidden>
+      <div class="title">
+        <h1>Administrators</h1>
+        <button id="add-admin">Add administrator</button>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="admins"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form id="add-form">
+      <h2 id="add-title">Add administrator</h2>
+      <label>Full name <input name="name" autocomplete="off" maxlength="100" required></label>
+      <label>Email <input name="email" type="email" autocomplete="off" required></label>
+      <label>Password (at least 8 characters)
+        <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" class="secondary close">Cancel</button><button>Create account</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">Edit administrator</h2>
+      <label>Full name <input name="name" autocomplete="off" maxlength="100" required></label>
+      <label>New password (leave empty to keep the current one)
+        <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128"></label>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" class="secondary close">Cancel</button><button>Save changes</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
