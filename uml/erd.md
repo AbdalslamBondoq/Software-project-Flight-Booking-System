@@ -14,6 +14,7 @@ The database supports customer accounts, administrator accounts, airports, aircr
 erDiagram
 
     USER ||--o{ BOOKING : makes
+    USER ||--o{ SESSION : "logs in with"
 
     AIRPORT ||--o{ FLIGHT : "origin airport"
     AIRPORT ||--o{ FLIGHT : "destination airport"
@@ -35,7 +36,14 @@ erDiagram
         string email UK
         string password_hash
         string role
+        boolean is_active
         datetime created_at
+    }
+
+    SESSION {
+        string token_hash PK
+        int user_id FK
+        datetime expires_at
     }
 
     AIRPORT {
@@ -110,6 +118,7 @@ erDiagram
 | Entity | Description |
 |---|---|
 | USER | Stores customer, administrator, and system manager account information. |
+| SESSION | Stores the hash of each active login token and its expiry time (FR-03). |
 | AIRPORT | Stores airport details, including airport code and city. |
 | AIRCRAFT | Stores aircraft information and passenger capacity. |
 | FLIGHT | Stores flight schedules, prices, airport references, and aircraft information. |
@@ -126,6 +135,12 @@ erDiagram
 - The `role` attribute identifies the account type: CUSTOMER, ADMIN, or SYSTEM_MANAGER.
 - Customers can register through the system.
 - Administrator accounts are created and configured by the System Manager.
+- A user with `is_active` set to false cannot log in.
+
+### SESSION
+- Each session belongs to one user and expires 8 hours after login.
+- Only the hash of the token is stored. Logging out deletes the session.
+- Changing an administrator's password or deactivating the account deletes its sessions.
 
 ### FLIGHT
 - Each flight has one origin airport and one destination airport.
@@ -175,6 +190,7 @@ erDiagram
 | Relationship | Cardinality | Explanation |
 |---|---|---|
 | USER - BOOKING | One-to-Many | One user can create multiple bookings. |
+| USER - SESSION | One-to-Many | One user can be logged in on several devices. |
 | AIRPORT - FLIGHT (Origin) | One-to-Many | One airport can be the origin of multiple flights. |
 | AIRPORT - FLIGHT (Destination) | One-to-Many | One airport can be the destination of multiple flights. |
 | AIRCRAFT - FLIGHT | One-to-Many | One aircraft can operate multiple flights over time. |
