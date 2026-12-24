@@ -26,7 +26,9 @@ This document describes how the system is tested and records the test results fo
 | Log in with valid and invalid credentials; log out | FR-03 | Integration | v0.1.0 |
 | Stored passwords are hashes, not plain text | NFR-01 | Unit | v0.1.0 |
 | Admin adds, edits, and deletes flights, airports, and aircraft; other roles are rejected | FR-15, FR-16, NFR-04 | Integration | v0.2.0 |
-| Import flights from the simulated airline system; reject invalid flights | FR-15 | Integration | v0.2.0 |
+| Adding a flight creates one available seat for each place in the aircraft capacity | FR-15 | Component | v0.2.0 |
+| Reject deleting an airport or aircraft that a flight uses | FR-16 | Integration | v0.2.0 |
+| Import flights from the simulated airline system; reject unknown airports or aircraft, invalid details, and flights that already exist | FR-15 | Integration | v0.2.0 |
 | Search by origin, destination, and date; filter and sort results | FR-04, FR-05 | Integration | v0.3.0 |
 | Search responds within 3 seconds on the documented test data | NFR-02 | System | v0.3.0 |
 | Two simultaneous requests for the same seat: only one obtains the hold | FR-07, FR-08 | Integration | v0.4.0 |

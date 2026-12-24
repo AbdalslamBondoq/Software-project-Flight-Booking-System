@@ -58,7 +58,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 | Version | Capability introduced | Status |
 |---|---|---|
 | v0.1.0-design / v0.1.0 | User accounts, authentication, administrator account creation | Implemented and tested |
-| v0.2.0-design / v0.2.0 | Flight, airport, and aircraft administration | Planned |
+| v0.2.0-design / v0.2.0 | Flight, airport, and aircraft administration | Design ready |
 | v0.3.0-design / v0.3.0 | Flight search, filtering, and sorting | Planned |
 | v0.4.0-design / v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds | Planned |
 | v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Planned |

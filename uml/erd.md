@@ -54,6 +54,7 @@ erDiagram
 
     AIRCRAFT {
         int id PK
+        string registration UK
         string model
         int capacity
     }
@@ -120,7 +121,7 @@ erDiagram
 | USER | Stores customer, administrator, and system manager account information. |
 | SESSION | Stores the hash of each active login token and its expiry time (FR-03). |
 | AIRPORT | Stores airport details, including airport code and city. |
-| AIRCRAFT | Stores aircraft information and passenger capacity. |
+| AIRCRAFT | Stores the registration, model, and passenger capacity of each aircraft. |
 | FLIGHT | Stores flight schedules, prices, airport references, and aircraft information. |
 | SEAT | Stores seats belonging to a specific flight and their availability status. |
 | BOOKING | Stores customer reservations, booking status, temporary seat holds, and refund information. |
@@ -142,14 +143,30 @@ erDiagram
 - Only the hash of the token is stored. Logging out deletes the session.
 - Changing an administrator's password or deactivating the account deletes its sessions.
 
+### AIRPORT
+- Each airport has a unique code of three letters.
+- An airport cannot be deleted while a flight uses it as origin or destination.
+
+### AIRCRAFT
+- Each aircraft has a unique registration. Two aircraft can have the same model.
+- The capacity must be between 1 and 600 seats.
+- An aircraft cannot be deleted, and its capacity cannot be changed, while a flight uses it.
+
 ### FLIGHT
 - Each flight has one origin airport and one destination airport.
 - Each flight operates using one aircraft.
 - The origin and destination airports must be different.
 - Flight departure time must be earlier than arrival time.
+- Departure and arrival times are stored in UTC, so flights between time zones are compared correctly.
+- The combination of `flight_number` and `departure_time` must be unique. The import uses it to detect a flight that already exists.
+- The price must be greater than zero.
+- Flight status can be SCHEDULED, DELAYED, or CANCELLED. A new flight is SCHEDULED.
+- A flight that has bookings cannot be deleted, and its aircraft cannot be changed. The administrator can set its status to CANCELLED instead.
 
 ### SEAT
 - Each seat belongs to one flight.
+- Adding a flight creates one AVAILABLE seat for each place in the aircraft capacity, in the same database transaction. Seats are numbered in rows of six: 1A to 1F, then 2A, and so on.
+- Deleting a flight that has no bookings also deletes its seats. Changing its aircraft creates its seats again.
 - The combination of `flight_id` and `seat_number` must be unique.
 - Seat status can be AVAILABLE, HELD, or BOOKED.
 - A temporary seat hold expires after 10 minutes if payment is not completed.
