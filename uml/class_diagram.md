@@ -37,6 +37,7 @@ classDiagram
         +manageFlights()
         +manageAirports()
         +manageAircraft()
+        +importFlights()
     }
 
     class SystemManager {
@@ -52,6 +53,7 @@ classDiagram
 
     class Aircraft {
         +int id
+        +string registration
         +string model
         +int capacity
     }
@@ -62,7 +64,8 @@ classDiagram
         +datetime departureTime
         +datetime arrivalTime
         +decimal price
-        +string status
+        +FlightStatus status
+        +createSeats()
     }
 
     class Seat {
@@ -117,6 +120,17 @@ classDiagram
         +sendBookingConfirmation()
     }
 
+    class AirlineDataImport {
+        +importFlights()
+    }
+
+    class FlightStatus {
+        <<enumeration>>
+        SCHEDULED
+        DELAYED
+        CANCELLED
+    }
+
     class SeatStatus {
         <<enumeration>>
         AVAILABLE
@@ -167,9 +181,12 @@ classDiagram
     Admin ..> Flight : manages
     Admin ..> Airport : manages
     Admin ..> Aircraft : manages
+    Admin ..> AirlineDataImport : starts
+    AirlineDataImport ..> Flight : creates
 
     SystemManager ..> Admin : creates and configures
 
+    Flight --> FlightStatus
     Seat --> SeatStatus
     Booking --> BookingStatus
     Payment --> PaymentStatus
@@ -185,8 +202,9 @@ classDiagram
 | Admin | Manages flights, airports, and aircraft. |
 | SystemManager | Creates and configures administrator accounts. |
 | Airport | Stores airport information, including its code and city. |
-| Aircraft | Stores aircraft information and passenger capacity. |
-| Flight | Stores flight details, schedule, price, and status. |
+| Aircraft | Stores the registration, model, and passenger capacity of an aircraft. |
+| Flight | Stores flight details, schedule, price, and status, and creates its seats from the aircraft capacity. |
+| AirlineDataImport | Reads flights from the simulated Airline Flight Data System and creates the valid ones (FR-15). |
 | Seat | Represents a seat associated with a flight and its availability status. |
 | Booking | Manages the booking lifecycle, temporary seat holds, cancellation, and refunds. |
 | Payment | Stores simulated payment transaction information and its status. |
