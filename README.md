@@ -27,7 +27,7 @@
 
 | Diagram | Description |
 |---|---|
-| [C4 System Context](uml/c4_context.md) | The system as a black box with the Customer, Airline Administrator, and System Manager. |
+| [C4 System Context](uml/c4_context.md) | The system as a black box with the Customer, Airline Administrator, System Manager, and the external Airline Flight Data System (simulated). |
 | [C4 Container](uml/c4_container.md) | Web application, Backend API, and SQLite database and how they communicate. |
 | [Component Diagram](uml/component_diagram.md) | Components inside the web application and the Backend API. |
 | [Deployment Diagram](uml/deployment_diagram.md) | Client device and application server on which the system runs. |
@@ -45,7 +45,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 
 | Folder | Contents |
 |---|---|
-| `docs/` | Project description, requirements, incremental plan, architecture, AI development log, traceability matrix, testing, and report |
+| `docs/` | Project description, requirements, incremental plan, architecture, AI development log, traceability matrix, and testing |
 | `uml/` | Editable Mermaid diagram sources; `uml/rendered/` holds exported images |
 | `src/` | Application source code produced through the Agentic AI workflow |
 | `tests/` | Unit, integration, and system tests |

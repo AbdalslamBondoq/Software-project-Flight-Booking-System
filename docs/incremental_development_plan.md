@@ -18,7 +18,7 @@ Each capability has two planned versions. The `-design` version defines the expe
 | v0.5.0 | Working | Simulated payment, booking confirmation, and e-ticket issuance | Functional code, AI-run tests, demo | `src/payment`; `tests/` (planned) |
 | v0.6.0-design | Design | My Bookings, cancellations, refunds, and simulated confirmation notifications | Updated state diagram and use case descriptions | FR-11, FR-12, FR-13, FR-14; [Booking states](../uml/state_booking.md), [Use case descriptions](../uml/use_case_description.md) |
 | v0.6.0 | Working | My Bookings, cancellations, refunds, and simulated confirmation notifications | Functional code, AI-run tests, demo | `src/bookings_mgmt`, `src/notifications`; `tests/` (planned) |
-| v1.0.0 | Final | Final integration, responsive UI, and documentation | Integrated system, final report PDF, demo | All FR and NFR, including NFR-03; [Architecture](architecture.md), [Traceability matrix](traceability_matrix.md) |
+| v1.0.0 | Final | Final integration, responsive UI, and documentation | Integrated system, demonstration video, presentation slides (PDF) | All FR and NFR, including NFR-03; [Architecture](architecture.md), [Traceability matrix](traceability_matrix.md) |
 
 ## 2. Increment Details
 
@@ -50,11 +50,13 @@ Each capability has two planned versions. The `-design` version defines the expe
 
 - The ERD shows that each flight has one origin airport, one destination airport, and one assigned aircraft.
 - The administration use cases identify who can manage flights, airports, and aircraft and describe how the system handles invalid data.
+- The C4 and component diagrams show the external Airline Flight Data System and the component that communicates with it.
 
 **Working acceptance criteria**
 
 - An authorized airline administrator can add, edit, and delete flights, airports, and aircraft, subject to referential integrity.
 - Adding a flight creates its seats based on the aircraft capacity, each with status `AVAILABLE`.
+- An airline administrator can import flights from the simulated airline system. Invalid flights are rejected with a reason.
 - The system prevents deletion of an airport or aircraft referenced by an existing flight.
 - The backend rejects flight, airport, and aircraft management requests from users without the airline administrator role.
 
@@ -134,14 +136,14 @@ Each capability has two planned versions. The `-design` version defines the expe
 
 **Main question.** Does the integrated application meet its requirements across the complete booking workflow?
 
-**Tools.** Claude Code, pytest, desktop and mobile browser testing, Pandoc (report PDF), GitHub.
+**Tools.** Claude Code, pytest, desktop and mobile browser testing, GitHub.
 
 **Acceptance criteria**
 
 - A customer can search for a flight, reserve a seat, complete simulated payment, and view the resulting booking, e-ticket, and confirmation.
 - The main customer workflow is usable on desktop and mobile browsers as required by NFR-03.
 - All functional and non-functional requirements have corresponding evidence in the traceability matrix.
-- The test suite passes, the demonstrations are documented, and the final report PDF is complete.
+- The test suite passes, the demonstration video (less than 5 minutes) shows all functionalities, and the presentation slides are ready as a PDF.
 
 ## 3. Development and Evidence Guidelines
 

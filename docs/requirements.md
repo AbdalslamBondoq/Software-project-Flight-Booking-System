@@ -21,7 +21,7 @@ The system scope and users are described in [`project_description.md`](project_d
 | FR&#8209;12 | Cancel Booking | The customer can cancel their own confirmed booking before departure. The system marks the booking as CANCELLED and releases the seat. | Customer |
 | FR&#8209;13 | Refund | For a customer cancellation at least 14 days before departure, the system records a refund of 50% of the amount paid. For a cancellation less than 14 days before departure, the refund is zero. | System |
 | FR&#8209;14 | Confirmation | After confirming a booking, the system records a simulated confirmation notification that the customer can view. | System |
-| FR&#8209;15 | Manage Flights | The admin can add, edit, and delete flights. When a flight is added, the system creates its seats based on the aircraft capacity. | Admin |
+| FR&#8209;15 | Manage Flights | The admin can add, edit, and delete flights, and can import flight schedules from the simulated Airline Flight Data System. When a flight is added or imported, the system creates its seats based on the aircraft capacity. | Admin |
 | FR&#8209;16 | Manage Airports and Aircraft | The admin can manage airport and aircraft information. | Admin |
 
 ## 2. Non-Functional Requirements
@@ -35,7 +35,8 @@ The system scope and users are described in [`project_description.md`](project_d
 
 ## 3. Assumptions
 
-- Flight information is maintained by airline administrators.
+- Flight information is maintained by airline administrators, who enter it or import it from the Airline Flight Data System.
+- The Airline Flight Data System is an external system owned by the airline companies. It is simulated with sample data.
 - Customers use the application to search for and reserve flights.
 - Each flight has defined seats available for reservation.
 - Customer accounts are created through the registration process.
@@ -54,7 +55,7 @@ The system scope and users are described in [`project_description.md`](project_d
 - Search results should appear within 3 seconds.
 - Passwords must be stored using hashing rather than plain text.
 - Only authorized airline administrators can manage flights, airports, and aircraft. Only the System Manager can create and configure administrator accounts.
-- External payment and notification services will not be integrated.
+- External payment and notification services will not be integrated. The external airline system is simulated, and no real airline API is called.
 - Development will follow the required incremental development approach.
 - The project will use an Agentic AI development workflow.
 

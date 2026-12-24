@@ -4,7 +4,7 @@
 
 The Flight Booking System is a three-tier web application. Customers, airline administrators, and the system manager use the web interface. The Backend API enforces access permissions and booking rules. The database stores the records used by the application.
 
-The backend includes two internal modules for simulated payments and booking notifications.
+The backend includes two internal modules for simulated payments and booking notifications. It also uses one external system, the Airline Flight Data System, which is simulated in this project.
 
 ## Components
 
@@ -15,6 +15,14 @@ The backend includes two internal modules for simulated payments and booking not
 | Database | Stores users, airports, aircraft, flights, seats, bookings, payments, tickets, and notifications. |
 | Payment Service (simulated) | Processes simulated payment requests, returns success or failure, and processes simulated refunds. |
 | Notification Service (simulated) | Records a booking confirmation that the customer can view after the booking is confirmed. |
+
+## External Systems
+
+| External system | Used by | Purpose |
+|---|---|---|
+| Airline Flight Data System (simulated) | Backend API, Airline Data Import component | Provides flight schedules and prices from the airline companies. An airline administrator starts the import, and the backend applies the same validation as for a flight entered by hand (FR-15). |
+
+The import component is the only part of the backend that communicates with the airline system, so a real airline API could replace the simulation without changing the other components.
 
 ## Technology Stack
 
