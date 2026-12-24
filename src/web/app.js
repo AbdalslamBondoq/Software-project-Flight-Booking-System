@@ -43,6 +43,7 @@ async function showUser(user) {
   for (const [role, { panel }] of Object.entries(ROLES)) $(panel).hidden = user?.role !== role;
   showForm(user ? null : "login");
   if (user?.role === "SYSTEM_MANAGER") await showAdmins();
+  if (user?.role === "ADMIN") await showSection("flights");
 }
 
 function button(text, action) {
@@ -166,7 +167,10 @@ $("logout").onclick = () => attempt(async () => {
   showMessage("You are logged out.");
 });
 
-api("GET", "/me").then(showUser, async (error) => {
-  await showUser(null);
-  if (error.status !== 401) showMessage(error.message, true);
-}).catch((error) => showMessage(error.message, true));
+// Wait for the load event, so that admin.js is ready before a page is shown.
+window.addEventListener("load", () => {
+  api("GET", "/me").then(showUser, async (error) => {
+    await showUser(null);
+    if (error.status !== 401) showMessage(error.message, true);
+  }).catch((error) => showMessage(error.message, true));
+});
