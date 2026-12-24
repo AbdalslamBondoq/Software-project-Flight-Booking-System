@@ -45,7 +45,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 
 | Folder | Contents |
 |---|---|
-| `docs/` | Project description, requirements, incremental plan, architecture, AI development log, traceability matrix, testing, and report |
+| `docs/` | Project description, requirements, incremental plan, architecture, AI development log, traceability matrix, and testing |
 | `uml/` | Editable Mermaid diagram sources; `uml/rendered/` holds exported images |
 | `src/` | Application source code produced through the Agentic AI workflow |
 | `tests/` | Unit, integration, and system tests |

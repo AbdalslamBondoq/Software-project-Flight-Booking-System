@@ -9,4 +9,3 @@
 | [ai_development_log.md](ai_development_log.md) | Agentic AI tasks, corrections, and student reviews per version |
 | [traceability_matrix.md](traceability_matrix.md) | Requirement to design, implementation, and test mapping |
 | [testing.md](testing.md) | Test strategy and results for each version |
-| report.md / report.pdf | Final report (added for v1.0.0) |

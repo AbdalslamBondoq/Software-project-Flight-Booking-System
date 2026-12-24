@@ -24,7 +24,7 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 | FR-12 | Cancel Booking | UC-13 Cancel Booking | [Booking states](../uml/state_booking.md), [Use cases](../uml/use_case_description.md) | v0.6.0 | `src/bookings_mgmt` (planned) | `tests/` (planned) | Cancel an owned, confirmed booking before departure and verify that the seat is released. Verify that another customer's booking and a departed flight's booking cannot be cancelled by the customer. | Design |
 | FR-13 | Refund | UC-14 Calculate Refund | [Use cases](../uml/use_case_description.md), [ERD](../uml/erd.md) | v0.6.0 | `src/bookings_mgmt` (planned) | `tests/` (planned) | Cancel more than 14 days before departure, exactly 14 days before, and just under 14 days before. Verify recorded refunds of 50%, 50%, and zero respectively. | Design |
 | FR-14 | Confirmation | UC-11 Record Booking Confirmation | [Booking sequence](../uml/sequence_booking.md), [Class diagram](../uml/class_diagram.md), [ERD](../uml/erd.md), [Architecture](architecture.md) | v0.6.0 | `src/notifications` (planned) | `tests/` (planned) | Verify that successful booking confirmation creates a simulated notification that the customer can view. Check that an expired booking or failed payment produces no confirmation notification. | Design |
-| FR-15 | Manage Flights | UC-15 Manage Flights | [Use cases](../uml/use_case_description.md), [ERD](../uml/erd.md) | v0.2.0 | `src/flights` (planned) | `tests/` (planned) | As an airline administrator, add, edit, and delete a flight. Verify that invalid flight details are rejected and that adding a flight creates its seats, as many as the aircraft capacity, all AVAILABLE. | Design |
+| FR-15 | Manage Flights | UC-15 Manage Flights | [Use cases](../uml/use_case_description.md), [ERD](../uml/erd.md), [C4 context](../uml/c4_context.md) | v0.2.0 | `src/flights` (planned) | `tests/` (planned) | As an airline administrator, add, edit, and delete a flight. Import flights from the simulated airline system and verify that valid flights are saved and invalid ones are rejected. Verify that invalid flight details are rejected and that adding a flight creates its seats, as many as the aircraft capacity, all AVAILABLE. | Design |
 | FR-16 | Manage Airports and Aircraft | UC-16 Manage Airports, UC-17 Manage Aircraft | [Use cases](../uml/use_case_description.md), [ERD](../uml/erd.md) | v0.2.0 | `src/flights` (planned) | `tests/` (planned) | As an airline administrator, add, edit, and delete airport and aircraft records. Verify that records referenced by existing flights cannot be deleted. | Design |
 
 ## 2. Non-Functional Requirements Traceability
@@ -40,7 +40,7 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 
 | Artifact | Scope |
 |---|---|
-| [C4 System Context Diagram](../uml/c4_context.md) | System boundary and the Customer, Airline Administrator, and System Manager roles |
+| [C4 System Context Diagram](../uml/c4_context.md) | System boundary, the Customer, Airline Administrator, and System Manager roles, and the external Airline Flight Data System |
 | [C4 Container Diagram](../uml/c4_container.md) | Web application, Backend API, database, and their interactions |
 | [Component Diagram](../uml/component_diagram.md) | Software components and their responsibilities |
 | [Use Case Diagram](../uml/use_case_diagram.md) | Actors, use cases, and their relationships |
