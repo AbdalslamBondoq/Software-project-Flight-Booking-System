@@ -4,7 +4,7 @@
 
 The Flight Booking System has three layers: a web application, a FastAPI backend, and a SQLite database. Customers book flights, airline administrators manage flight data, and the System Manager creates and configures administrator accounts.
 
-The backend simulates payments and records booking confirmations internally. The web application accesses the database through the backend API.
+The backend simulates payments and records booking confirmations internally. The web application accesses the database through the backend API. Flight schedules can be imported from the external Airline Flight Data System, which is simulated.
 
 ## 2. Component Diagram
 
@@ -34,6 +34,7 @@ flowchart TB
         subgraph Flights["Flight Services"]
             Search["Flight Search"]
             FlightAdmin["Flight Management"]
+            Import["Airline Data Import"]
         end
 
         subgraph Reservations["Booking Services"]
@@ -50,6 +51,7 @@ flowchart TB
     end
 
     DB[("SQLite Database")]
+    Airline["«External System»<br/>Airline Flight Data System<br/>(simulated)"]
 
     Customer --> CustomerUI
     Admin --> AdminUI
@@ -66,6 +68,9 @@ flowchart TB
     Access -->|Customer booking operations| Booking
     API -->|Search and filter flights| Search
     API -->|View flight seats| Seats
+
+    FlightAdmin -->|Import schedules| Import
+    Import -->|Request flight schedules and prices| Airline
 
     Booking -->|Acquire, confirm or release a seat hold| Seats
     Booking -->|Process payment| Payment
@@ -96,6 +101,7 @@ flowchart TB
 | Role-Based Access Control | Checks the authenticated user's role before allowing a protected operation. |
 | Admin Account Management | Allows the System Manager to create and configure administrator accounts. |
 | Flight Management | Allows airline administrators to manage flights, schedules, airports, and aircraft. |
+| Airline Data Import | Reads flight schedules and prices from the simulated Airline Flight Data System and passes them to Flight Management, which validates and saves them. |
 | Flight Search | Finds flights by origin, destination, and date. Supports filtering and sorting results by price and time. |
 | Seat Availability and Holding | Displays seat availability, manages 10-minute holds, and releases seats when a hold expires or a booking is cancelled. |
 | Booking Management | Creates pending bookings, retrieves the customer's own bookings, and coordinates payment, confirmation, ticket issuance, and cancellation. |
