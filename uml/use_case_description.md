@@ -227,7 +227,8 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Preconditions | The administrator is logged in and authorized. |
 | Trigger | The administrator opens flight management. |
 | Main Flow | 1. The administrator opens the flight management page. 2. The system displays existing flights. 3. The administrator selects an operation. 4. The administrator enters or updates flight information. 5. The system validates the information. 6. The system saves the changes. When a new flight is added, the system also creates its seats based on the aircraft capacity. |
-| Alternative Flow | Import: the administrator selects import, the system requests schedules from the Airline Flight Data System, validates each flight, and saves the valid ones with their seats. Rejected flights are listed with the reason. If the airline system does not respond, no flight is changed and an error is displayed. If the information is invalid, the system displays validation errors. Unauthorized users are denied access. |
+| Import Flow | 1. The administrator selects import. 2. The system requests the flight schedules from the Airline Flight Data System. 3. The system validates each flight with the same rules as a flight entered by hand. 4. The system saves the valid flights with their seats. 5. The system displays the number of imported flights and lists each rejected flight with the reason. |
+| Alternative Flow | Invalid details, such as the same origin and destination, an arrival that is not after the departure, or a price that is not greater than zero, are rejected with a message. A flight that has bookings cannot be deleted and its aircraft cannot be changed; the administrator can cancel the flight instead. During an import, a flight is rejected if its airport or aircraft is not in the system, or if the same flight number and departure time already exist. If the airline system does not respond, no flight is changed and an error is displayed. Unauthorized users are denied access. |
 | Postconditions | Flight information is updated successfully. |
 
 ### UC-16: Manage Airports
@@ -241,7 +242,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Preconditions | The administrator is logged in and authorized. |
 | Trigger | The administrator opens airport management. |
 | Main Flow | 1. The administrator opens airport management. 2. The system displays existing airports. 3. The administrator adds, edits, or deletes airport information. 4. The system validates the submitted information. 5. The system saves the changes. |
-| Alternative Flow | If the information is invalid or an airport cannot be deleted because it is referenced by existing flights, the system displays an appropriate message. |
+| Alternative Flow | A code that is not three letters or is already used is rejected with a message. An airport that is used by a flight cannot be deleted. Unauthorized users are denied access. |
 | Postconditions | Airport information is updated successfully. |
 
 ### UC-17: Manage Aircraft
@@ -255,7 +256,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Preconditions | The administrator is logged in and authorized. |
 | Trigger | The administrator opens aircraft management. |
 | Main Flow | 1. The administrator opens aircraft management. 2. The system displays existing aircraft. 3. The administrator adds, edits, or deletes aircraft information. 4. The system validates the submitted information. 5. The system saves the changes. |
-| Alternative Flow | If the information is invalid or an aircraft is referenced by existing flights, the system displays an appropriate message. |
+| Alternative Flow | A registration that is already used or a capacity outside 1 to 600 seats is rejected with a message. An aircraft that is used by a flight cannot be deleted and its capacity cannot be changed. Unauthorized users are denied access. |
 | Postconditions | Aircraft information is updated successfully. |
 
 ### UC-18: Create Administrator Accounts
