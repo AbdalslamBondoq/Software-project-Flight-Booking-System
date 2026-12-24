@@ -27,7 +27,7 @@
 
 | Diagram | Description |
 |---|---|
-| [C4 System Context](uml/c4_context.md) | The system as a black box with the Customer, Airline Administrator, and System Manager. |
+| [C4 System Context](uml/c4_context.md) | The system as a black box with the Customer, Airline Administrator, System Manager, and the external Airline Flight Data System (simulated). |
 | [C4 Container](uml/c4_container.md) | Web application, Backend API, and SQLite database and how they communicate. |
 | [Component Diagram](uml/component_diagram.md) | Components inside the web application and the Backend API. |
 | [Deployment Diagram](uml/deployment_diagram.md) | Client device and application server on which the system runs. |
