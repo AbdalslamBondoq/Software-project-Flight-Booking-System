@@ -14,3 +14,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v0.1.0-state-diagram-revision.md](v0.1.0-state-diagram-revision.md) | v0.1.0-design | Revising the state diagram to follow slide SD06 |
 | [v0.1.0-user-accounts-implementation.md](v0.1.0-user-accounts-implementation.md) | v0.1.0 | Implementing user accounts and authentication |
 | [v0.2.0-flight-administration-design.md](v0.2.0-flight-administration-design.md) | v0.2.0-design | Design of flight, airport, and aircraft administration |
+| [v0.2.0-flight-administration-implementation.md](v0.2.0-flight-administration-implementation.md) | v0.2.0 | Implementing flight, airport, and aircraft administration |
