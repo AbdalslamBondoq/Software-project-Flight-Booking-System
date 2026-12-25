@@ -29,7 +29,10 @@ This document describes how the system is tested and records the test results fo
 | Adding a flight creates one available seat for each place in the aircraft capacity | FR-15 | Component | v0.2.0 |
 | Reject deleting an airport or aircraft that a flight uses | FR-16 | Integration | v0.2.0 |
 | Import flights from the simulated airline system; reject unknown airports or aircraft, invalid details, and flights that already exist | FR-15 | Integration | v0.2.0 |
-| Search by origin, destination, and date; filter and sort results | FR-04, FR-05 | Integration | v0.3.0 |
+| Search by origin, destination, and date; show a message when no flight matches | FR-04 | Integration | v0.3.0 |
+| Leave out cancelled and departed flights; count only available seats | FR-04 | Component | v0.3.0 |
+| Reject the same origin and destination, and a date in the past | FR-04 | Integration | v0.3.0 |
+| Filter by maximum price and departure time; sort by time and price | FR-05 | Integration | v0.3.0 |
 | Search responds within 3 seconds on the documented test data | NFR-02 | System | v0.3.0 |
 | Two simultaneous requests for the same seat: only one obtains the hold | FR-07, FR-08 | Integration | v0.4.0 |
 | An expired 10-minute hold releases the seat and expires the booking | FR-08 | Component | v0.4.0 |
