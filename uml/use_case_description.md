@@ -53,10 +53,10 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Use Case Name | Search Flights |
 | Primary Actor | Customer |
 | Description | Allows customers to find flights using their travel details. |
-| Preconditions | The flight search functionality is available. |
+| Preconditions | The customer is logged in. |
 | Trigger | The customer submits a flight search. |
-| Main Flow | 1. The customer opens the flight search page. 2. The customer enters the origin, destination, and travel date. 3. The system validates the search information. 4. The system searches available flights. 5. The system displays matching results. |
-| Alternative Flow | If no flights match the search criteria, the system displays a message indicating that no flights were found. |
+| Main Flow | 1. The customer opens the flight search page. 2. The customer selects the origin and destination airports and enters the travel date. 3. The system validates the search information. 4. The system finds the flights that match and have not departed or been cancelled. 5. The system displays each flight with its times, price, status, and number of available seats, ordered by departure time. |
+| Alternative Flow | If the origin and destination are the same, or the travel date is in the past, the system displays a message and does not search. If no flights match, the system displays a message indicating that no flights were found. |
 | Postconditions | Matching flights are displayed to the customer. |
 
 ### UC-04: Filter and Sort Results
@@ -69,8 +69,8 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Allows customers to filter and sort flight search results by price and time. |
 | Preconditions | Flight search results are available. |
 | Trigger | The customer selects a filter or sorting option. |
-| Main Flow | 1. The customer views the search results. 2. The customer selects a filtering or sorting option. 3. The system applies the selected option. 4. The system displays the updated results. |
-| Alternative Flow | If no flights match the selected filter, the system displays an appropriate message. |
+| Main Flow | 1. The customer views the search results. 2. The customer sets a maximum price, a departure time range, or a sorting option. 3. The system applies the selected options together. 4. The system displays the updated results. |
+| Alternative Flow | If no flights match the selected filters, the system displays a message that asks the customer to change them. If the start of the time range is after its end, the system displays a message. |
 | Postconditions | Flight results are displayed according to the selected criteria. |
 
 ### UC-05: View Available Seats
