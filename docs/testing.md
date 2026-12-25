@@ -44,7 +44,7 @@ This document describes how the system is tested and records the test results fo
 | Version | Tests run | Passed | Failed | Notes |
 |---|---|---|---|---|
 | v0.1.0 | 22 | 22 | 0 | 4 unit, 4 component, 14 integration. The pages were also checked in Chrome at 1920 px and 360 px. |
-| v0.2.0 | - | - | - | Not yet implemented |
+| v0.2.0 | 52 | 52 | 0 | 4 unit, 10 component, 38 integration, including the 22 tests of v0.1.0. The administration pages were also checked in Chrome at widths from 360 px to 1920 px. |
 | v0.3.0 | - | - | - | Not yet implemented |
 | v0.4.0 | - | - | - | Not yet implemented |
 | v0.5.0 | - | - | - | Not yet implemented |

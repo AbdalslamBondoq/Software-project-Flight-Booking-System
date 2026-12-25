@@ -1,0 +1,10 @@
+[
+  {"flight_number": "FB101", "origin": "AMM", "destination": "DXB", "aircraft": "FB-A01", "days_from_today": 7, "departure": "06:30", "minutes": 185, "price": "120.000"},
+  {"flight_number": "FB102", "origin": "DXB", "destination": "AMM", "aircraft": "FB-A01", "days_from_today": 7, "departure": "12:00", "minutes": 200, "price": "115.500"},
+  {"flight_number": "FB201", "origin": "AMM", "destination": "IST", "aircraft": "FB-B01", "days_from_today": 8, "departure": "08:15", "minutes": 150, "price": "98.000"},
+  {"flight_number": "FB202", "origin": "IST", "destination": "AMM", "aircraft": "FB-B01", "days_from_today": 8, "departure": "14:45", "minutes": 145, "price": "102.250"},
+  {"flight_number": "FB301", "origin": "AMM", "destination": "AQJ", "aircraft": "FB-E01", "days_from_today": 20, "departure": "17:00", "minutes": 55, "price": "35.000"},
+  {"flight_number": "FB302", "origin": "AMM", "destination": "CAI", "aircraft": "FB-E01", "days_from_today": 21, "departure": "09:00", "minutes": 95, "price": "74.900"},
+  {"flight_number": "FB901", "origin": "AMM", "destination": "LHR", "aircraft": "FB-A01", "days_from_today": 9, "departure": "05:00", "minutes": 330, "price": "310.000"},
+  {"flight_number": "FB902", "origin": "AMM", "destination": "DXB", "aircraft": "FB-A01", "days_from_today": 10, "departure": "06:30", "minutes": 185, "price": "0"}
+]

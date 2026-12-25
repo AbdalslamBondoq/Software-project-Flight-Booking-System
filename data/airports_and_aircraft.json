@@ -1,0 +1,14 @@
+{
+  "airports": [
+    {"code": "AMM", "city": "Amman"},
+    {"code": "AQJ", "city": "Aqaba"},
+    {"code": "CAI", "city": "Cairo"},
+    {"code": "DXB", "city": "Dubai"},
+    {"code": "IST", "city": "Istanbul"}
+  ],
+  "aircraft": [
+    {"registration": "FB-A01", "model": "Airbus A320", "capacity": 150},
+    {"registration": "FB-B01", "model": "Boeing 737", "capacity": 126},
+    {"registration": "FB-E01", "model": "Embraer E195", "capacity": 100}
+  ]
+}

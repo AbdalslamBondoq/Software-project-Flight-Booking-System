@@ -67,7 +67,7 @@ erDiagram
         int aircraft_id FK
         datetime departure_time
         datetime arrival_time
-        decimal price
+        int price_fils
         string status
     }
 
@@ -159,7 +159,8 @@ erDiagram
 - Flight departure time must be earlier than arrival time.
 - Departure and arrival times are stored in UTC, so flights between time zones are compared correctly.
 - The combination of `flight_number` and `departure_time` must be unique. The import uses it to detect a flight that already exists.
-- The price must be greater than zero.
+- The price must be greater than zero. It is stored as whole fils (1 JOD = 1000 fils) in the `price_fils` column, so amounts are never rounded.
+- A flight number is an airline code of two characters, with at least one letter, followed by one to four digits, such as FB101.
 - Flight status can be SCHEDULED, DELAYED, or CANCELLED. A new flight is SCHEDULED.
 - A flight that has bookings cannot be deleted, and its aircraft cannot be changed. The administrator can set its status to CANCELLED instead.
 

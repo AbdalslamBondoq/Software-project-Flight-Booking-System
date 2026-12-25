@@ -40,3 +40,11 @@ def manager(new_client, db):
     client = new_client()
     assert client.post("/api/login", json={"email": "manager@example.com", "password": PASSWORD}).status_code == 200
     return client
+
+
+@pytest.fixture
+def admin(new_client, db):
+    service.create_admin(db, "Test Admin", "admin@example.com", PASSWORD)
+    client = new_client()
+    assert client.post("/api/login", json={"email": "admin@example.com", "password": PASSWORD}).status_code == 200
+    return client
