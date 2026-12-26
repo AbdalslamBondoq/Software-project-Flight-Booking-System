@@ -55,6 +55,18 @@
         <button>Search</button>
       </form>
       <div id="results" hidden>
+        <form id="filter-form" class="panel">
+          <label>Maximum price (JOD) <input name="max_price" type="number" min="0.001" max="99999.999" step="0.001" placeholder="No limit"></label>
+          <label>Departs from <input name="from_time" type="time"></label>
+          <label>Departs until <input name="to_time" type="time"></label>
+          <label>Sort by
+            <select name="sort">
+              <option value="departure">Departure time</option>
+              <option value="price_low">Price: low to high</option>
+              <option value="price_high">Price: high to low</option>
+            </select></label>
+          <button id="clear-filters" type="button" class="secondary">Clear filters</button>
+        </form>
         <p id="result-text" role="status"></p>
         <ul id="found"></ul>
       </div>
