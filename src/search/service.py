@@ -1,4 +1,4 @@
-"""Rules for finding flights (FR-04).
+"""Rules for finding and filtering flights (FR-04, FR-05).
 
 The rules are described in docs/search_specification.md.
 """
@@ -10,6 +10,7 @@ from ..flights.service import utc_text
 from .models import FlightSearch
 
 NO_FLIGHTS = "No flights were found for this route and date."
+NO_FILTER_MATCH = "No flights match these filters. Change or clear them."
 
 # Times are UTC text, so the first ten characters are the departure date in UTC.
 SEARCH_QUERY = """
@@ -40,9 +41,18 @@ def _check(db: sqlite3.Connection, search: FlightSearch, now: datetime) -> None:
         raise InvalidSearch("The origin and destination must be different.")
     if search.travel_date < now.date():
         raise InvalidSearch("The travel date must be today or later.")
+    if search.from_time > search.to_time:
+        raise InvalidSearch("The start of the departure time range must not be after its end.")
     query = "SELECT COUNT(*) FROM airports WHERE id IN (?, ?)"
     if db.execute(query, (search.origin_id, search.destination_id)).fetchone()[0] != 2:
         raise InvalidSearch("The selected airport does not exist.")
+
+
+def _matches(flight: sqlite3.Row, search: FlightSearch) -> bool:
+    departure = flight["departure_time"][11:16]
+    if search.max_price is not None and flight["price_fils"] > search.max_price * 1000:
+        return False
+    return search.from_time <= departure <= search.to_time
 
 
 def find_flights(
@@ -53,4 +63,7 @@ def find_flights(
     _check(db, search, now)
     values = (search.origin_id, search.destination_id, search.travel_date.isoformat(), utc_text(now))
     found = db.execute(SEARCH_QUERY, values).fetchall()
-    return found, None if found else NO_FLIGHTS
+    if not found:
+        return [], NO_FLIGHTS
+    flights = [flight for flight in found if _matches(flight, search)]
+    return flights, None if flights else NO_FILTER_MATCH
