@@ -1,4 +1,4 @@
-"""Component tests: search rules with a real database, without HTTP (FR-04)."""
+"""Component tests: search rules with a real database, without HTTP (FR-04, FR-05)."""
 
 from datetime import date, datetime, timedelta, timezone
 
@@ -93,14 +93,27 @@ def test_only_available_seats_are_counted_and_a_full_flight_stays(db, add_flight
     assert available() == 0
 
 
-def test_empty_result_has_a_message(find):
+def test_filter_limits_are_included_and_work_together(add_flight, find):
+    add_flight("FB1", at(11), price="50")
+    add_flight("FB2", at(12), price="80.500")
+    add_flight("FB3", at(13), price="80.501")
+    add_flight("FB4", at(14), price="60")
+    assert find(max_price="80.5")[0] == ["FB1", "FB2", "FB4"]
+    assert find(from_time="12:00", to_time="13:00")[0] == ["FB2", "FB3"]
+    assert find(max_price="80.5", from_time="12:00", to_time="13:00")[0] == ["FB2"]
+
+
+def test_each_empty_result_has_its_own_message(add_flight, find):
     assert find() == ([], service.NO_FLIGHTS)
+    add_flight("FB1", at(12), price="100")
+    assert find(max_price="99") == ([], service.NO_FILTER_MATCH)
 
 
 @pytest.mark.parametrize(
     ("options", "message"),
     [
         ({"travel_date": date(2027, 1, 14)}, "today or later"),
+        ({"from_time": "12:01", "to_time": "12:00"}, "must not be after its end"),
         ({"destination_id": 999}, "does not exist"),
     ],
 )
