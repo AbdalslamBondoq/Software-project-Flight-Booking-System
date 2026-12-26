@@ -8,7 +8,7 @@ Planned modules (see `docs/incremental_development_plan.md`):
 |---|---|---|
 | `auth` | v0.1.0 (implemented) | Registration, login/logout, password hashing, roles, administrator accounts |
 | `flights` | v0.2.0 (implemented) | Flight, airport, and aircraft administration, seat creation, and the airline data import |
-| `search` | v0.3.0 | Flight search, filtering, and sorting |
+| `search` | v0.3.0 (implemented) | Flight search, filtering, and sorting |
 | `booking` | v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds |
 | `payment` | v0.5.0 | Simulated payment, booking confirmation, and e-tickets |
 | `bookings_mgmt`, `notifications` | v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications |
@@ -29,6 +29,8 @@ uvicorn --factory src.main:create_app
 `python -m src.setup_manager` is needed once and asks for the name, email, and password of the System Manager. `python -m src.load_sample_data` is optional. It adds the airports and aircraft that the sample airline flights use. Then open http://127.0.0.1:8000.
 
 To manage flights, log in as the System Manager, create an administrator account, and log in with that account.
+
+To search for flights, sign up as a customer and log in.
 
 | Environment variable | Purpose |
 |---|---|

@@ -21,6 +21,10 @@ Registration = _code(r"^[A-Za-z0-9-]{2,10}$")
 FlightNumber = _code(r"^([A-Za-z][A-Za-z0-9]|[0-9][A-Za-z])[0-9]{1,4}$")
 
 
+def price_in_jod(price_fils: int) -> Decimal:
+    return (Decimal(price_fils) / 1000).quantize(Decimal("0.001"))
+
+
 class _Input(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

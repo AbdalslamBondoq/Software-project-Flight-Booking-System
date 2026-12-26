@@ -46,8 +46,30 @@
     </form>
 
     <section id="customer" hidden>
-      <h1>Your account</h1>
-      <p class="hint">You are logged in as a customer. Flight search is added in v0.3.0.</p>
+      <h1>Find a flight</h1>
+      <p class="hint">Choose your route and travel date. Dates and times are in UTC.</p>
+      <form id="search-form" class="panel">
+        <label>From <select name="origin_id" required></select></label>
+        <label>To <select name="destination_id" required></select></label>
+        <label>Travel date <input name="travel_date" type="date" required></label>
+        <button>Search</button>
+      </form>
+      <div id="results" hidden>
+        <form id="filter-form" class="panel">
+          <label>Maximum price (JOD) <input name="max_price" type="number" min="0.001" max="99999.999" step="0.001" placeholder="No limit"></label>
+          <label>Departs from <input name="from_time" type="time"></label>
+          <label>Departs until <input name="to_time" type="time"></label>
+          <label>Sort by
+            <select name="sort">
+              <option value="departure">Departure time</option>
+              <option value="price_low">Price: low to high</option>
+              <option value="price_high">Price: high to low</option>
+            </select></label>
+          <button id="clear-filters" type="button" class="secondary">Clear filters</button>
+        </form>
+        <p id="result-text" role="status"></p>
+        <ul id="found"></ul>
+      </div>
     </section>
 
     <section id="admin" hidden>
@@ -165,5 +187,6 @@
   </dialog>
   <script src="app.js"></script>
   <script src="admin.js"></script>
+  <script src="search.js"></script>
 </body>
 </html>

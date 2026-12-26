@@ -122,12 +122,12 @@ FLIGHT_DUPLICATE = "A flight with this number and departure time already exists.
 FLIGHT_REFERENCE = "The selected airport or aircraft does not exist."
 
 
-def _utc(value: datetime) -> str:
+def utc_text(value: datetime) -> str:
     return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
 
 def _flight_values(flight: NewFlight) -> tuple:
-    departure, arrival = _utc(flight.departure_time), _utc(flight.arrival_time)
+    departure, arrival = utc_text(flight.departure_time), utc_text(flight.arrival_time)
     if flight.origin_id == flight.destination_id:
         raise RuleBroken("The origin and destination must be different.")
     if arrival <= departure:
