@@ -16,6 +16,7 @@ This document describes how the system is tested and records the test results fo
 - `pytest` runs all automated tests.
 - FastAPI's test client sends requests to the Backend API in integration tests.
 - Each test run uses a fresh SQLite test database with synthetic seed data.
+- Playwright opens the application in Google Chrome for system tests. These tests are skipped when Playwright or Chrome is not installed.
 
 ## 3. Key Test Scenarios
 
@@ -48,7 +49,7 @@ This document describes how the system is tested and records the test results fo
 |---|---|---|---|---|
 | v0.1.0 | 22 | 22 | 0 | 4 unit, 4 component, 14 integration. The pages were also checked in Chrome at 1920 px and 360 px. |
 | v0.2.0 | 52 | 52 | 0 | 4 unit, 10 component, 38 integration, including the 22 tests of v0.1.0. The administration pages were also checked in Chrome at widths from 360 px to 1920 px. |
-| v0.3.0 | - | - | - | Not yet implemented |
+| v0.3.0 | 75 | 75 | 0 | 4 unit, 20 component, 50 integration, 1 system, including the 52 tests of v0.2.0. In the system test, 1,000 flights with 150 seats each, all on one route and date, were displayed in Chrome 0.3 seconds after submitting the search (NFR-02). The search page was also checked at widths from 360 px to 1920 px. |
 | v0.4.0 | - | - | - | Not yet implemented |
 | v0.5.0 | - | - | - | Not yet implemented |
 | v0.6.0 | - | - | - | Not yet implemented |
