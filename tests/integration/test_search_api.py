@@ -1,4 +1,4 @@
-"""Integration tests: search endpoints with the database (FR-04)."""
+"""Integration tests: search endpoints with the database (FR-04, FR-05)."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -40,6 +40,12 @@ def route(admin):
         }
         assert admin.post("/api/flights", json=flight).status_code == 201
     return {"origin_id": origin, "destination_id": destination, "travel_date": TRAVEL_DATE}
+
+
+def numbers(client, search, **options):
+    response = client.get("/api/search/flights", params=search | options)
+    assert response.status_code == 200
+    return [flight["flight_number"] for flight in response.json()["flights"]]
 
 
 def test_only_a_customer_can_search(new_client, admin, manager, customer, route):
@@ -84,6 +90,15 @@ def test_search_without_matches_returns_a_message(customer, route):
     assert result == {"flights": [], "message": "No flights were found for this route and date."}
 
 
+def test_results_are_filtered_and_sorted(customer, route):
+    assert numbers(customer, route, max_price="120.5") == ["FB101", "FB102"]
+    assert numbers(customer, route, from_time="15:00") == ["FB102", "FB103"]
+    assert numbers(customer, route, to_time="15:00", sort="price_low") == ["FB102", "FB101"]
+    assert numbers(customer, route, sort="price_high") == ["FB103", "FB101", "FB102"]
+    result = customer.get("/api/search/flights", params=route | {"max_price": "10"}).json()
+    assert result == {"flights": [], "message": "No flights match these filters. Change or clear them."}
+
+
 def test_same_origin_and_destination_and_a_past_date_are_rejected(customer, route):
     same = customer.get("/api/search/flights", params=route | {"destination_id": route["origin_id"]})
     assert (same.status_code, same.json()["detail"]) == (422, "The origin and destination must be different.")
@@ -95,7 +110,11 @@ def test_same_origin_and_destination_and_a_past_date_are_rejected(customer, rout
     "wrong",
     [
         {"travel_date": "tomorrow"},
-        {"travel_day": "2027-01-15"},
+        {"max_price": "0"},
+        {"from_time": "24:00"},
+        {"to_time": "9:5"},
+        {"sort": "name"},
+        {"max_prise": "10"},
     ],
 )
 def test_wrong_values_are_rejected(customer, route, wrong):
