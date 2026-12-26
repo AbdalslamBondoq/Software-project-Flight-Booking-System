@@ -103,6 +103,15 @@ def test_filter_limits_are_included_and_work_together(add_flight, find):
     assert find(max_price="80.5", from_time="12:00", to_time="13:00")[0] == ["FB2"]
 
 
+def test_equal_prices_are_ordered_by_departure_time(add_flight, find):
+    add_flight("FB1", at(14), price="60")
+    add_flight("FB2", at(12), price="90")
+    add_flight("FB3", at(11), price="60")
+    assert find()[0] == ["FB3", "FB2", "FB1"]
+    assert find(sort="price_low")[0] == ["FB3", "FB1", "FB2"]
+    assert find(sort="price_high")[0] == ["FB2", "FB3", "FB1"]
+
+
 def test_each_empty_result_has_its_own_message(add_flight, find):
     assert find() == ([], service.NO_FLIGHTS)
     add_flight("FB1", at(12), price="100")
