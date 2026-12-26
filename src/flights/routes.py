@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from ..auth.access import Database, require_role
 from ..auth.service import ADMIN
 from . import airline_data, service
-from .models import AircraftInput, AirportInput, FlightChanges, NewFlight
+from .models import AircraftInput, AirportInput, FlightChanges, NewFlight, price_in_jod
 
 
 def rule_errors() -> Iterator[None]:
@@ -63,8 +63,7 @@ class ImportResult(BaseModel):
 
 def flight_view(flight) -> FlightView:
     values = dict(flight)
-    price = (Decimal(values.pop("price_fils")) / 1000).quantize(Decimal("0.001"))
-    return FlightView(**values, price=price)
+    return FlightView(**values, price=price_in_jod(values.pop("price_fils")))
 
 
 @router.get("/airports")
