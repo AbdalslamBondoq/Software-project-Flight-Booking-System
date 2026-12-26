@@ -1,6 +1,6 @@
 "use strict";
 
-// Flight search page (FR-04). The shared functions are in app.js, and STATUS is in admin.js.
+// Flight search page (FR-04, FR-05). The shared functions are in app.js, and STATUS is in admin.js.
 
 let lastSearch = null;
 let requestNumber = 0;
@@ -52,8 +52,9 @@ function flightCard(flight) {
 }
 
 async function showResults() {
+  const filters = Object.fromEntries([...new FormData($("filter-form"))].filter(([, value]) => value));
   const number = ++requestNumber;
-  const { flights, message } = await api("GET", "/search/flights?" + new URLSearchParams(lastSearch));
+  const { flights, message } = await api("GET", "/search/flights?" + new URLSearchParams({ ...lastSearch, ...filters }));
   // A slower answer to an earlier search must not replace the newest one.
   if (number !== requestNumber) return;
   showMessage("");
@@ -66,5 +67,24 @@ $("search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   lastSearch = Object.fromEntries(new FormData(event.target));
   $("results").hidden = true;
+  $("filter-form").reset();
   attempt(showResults);
 });
+
+function applyFilters() {
+  if (!$("filter-form").reportValidity()) return;
+  attempt(showResults, (text) => {
+    $("result-text").textContent = text;
+    $("found").replaceChildren();
+  });
+}
+
+$("filter-form").addEventListener("change", applyFilters);
+$("filter-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  applyFilters();
+});
+$("clear-filters").onclick = () => {
+  $("filter-form").reset();
+  applyFilters();
+};
