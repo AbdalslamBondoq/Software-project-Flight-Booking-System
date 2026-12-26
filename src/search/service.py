@@ -1,4 +1,4 @@
-"""Rules for finding and filtering flights (FR-04, FR-05).
+"""Rules for finding, filtering, and sorting flights (FR-04, FR-05).
 
 The rules are described in docs/search_specification.md.
 """
@@ -66,4 +66,9 @@ def find_flights(
     if not found:
         return [], NO_FLIGHTS
     flights = [flight for flight in found if _matches(flight, search)]
+    # The query orders by departure time, and sorting keeps that order for equal prices.
+    if search.sort == "price_low":
+        flights.sort(key=lambda flight: flight["price_fils"])
+    elif search.sort == "price_high":
+        flights.sort(key=lambda flight: -flight["price_fils"])
     return flights, None if flights else NO_FILTER_MATCH
