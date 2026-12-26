@@ -9,4 +9,4 @@ This folder contains the automated tests for the Flight Booking System. The test
 | Integration | Modules working together through the API and database | Booking API creates a PENDING booking and holds the seat |
 | System / end-to-end | A complete user workflow | Search, book, pay, and receive an e-ticket |
 
-Each test is linked to its requirement IDs in `docs/traceability_matrix.md`. Results for each version are recorded in `docs/testing.md`. Run them from the repository root with `python -m pytest`.
+Each test is linked to its requirement IDs in `docs/traceability_matrix.md`. Results for each version are recorded in `docs/testing.md`. Run them from the repository root with `python -m pytest`. The system tests also need `pip install playwright` and Google Chrome, and are skipped without them.
